@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arbeitsblatt: Atombau (Klasse 8)</title>
+    <style>
+        :root {
+            --primary: #007AFF; /* iPad Blue */
+            --success: #34C759;
+            --error: #FF3B30;
+            --bg: #F2F2F7;
+            --card: #FFFFFF;
+            --text: #1C1C1E;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 { margin-bottom: 5px; }
+        .subtitle { color: #666; font-size: 0.9em; }
+
+        /* Atom Animation for Header */
+        .atom-visual {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            margin: 10px auto;
+        }
+        .nucleus {
+            width: 14px; height: 14px; background: var(--error); border-radius: 50%;
+            position: absolute; top: 23px; left: 23px;
+        }
+        .orbit {
+            position: absolute; top: 50%; left: 50%;
+            border: 1px solid #999; border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .o1 { width: 30px; height: 30px; }
+        .o2 { width: 50px; height: 50px; }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.2em;
+            color: var(--primary);
+        }
+
+        /* Task 1: Dropdowns */
+        select {
+            font-size: 1em;
+            padding: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: #fff;
+            margin: 0 5px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Task 2: Quiz Buttons */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .quiz-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            text-align: left;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-btn.selected {
+            border-color: var(--primary);
+            background-color: #eef7ff;
+            font-weight: bold;
+        }
+
+        /* Task 3: Table Inputs */
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 8px; border-bottom: 2px solid #ddd; font-size: 0.9em;}
+        td { padding: 8px; border-bottom: 1px solid #eee; }
+        input[type="number"] {
+            width: 60px;
+            padding: 8px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        /* Feedback Section */
+        .controls {
+            position: sticky;
+            bottom: 20px;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button.primary-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #result-area {
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Feedback Classes */
+        .correct { border-color: var(--success) !important; background-color: #dfffe5 !important; color: #006400 !important; }
+        .incorrect { border-color: var(--error) !important; background-color: #ffeaea !important; }
+        .success-text { color: var(--success); }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="atom-visual">
+            <div class="nucleus"></div>
+            <div class="orbit o1"></div>
+            <div class="orbit o2"></div>
+        </div>
+        <h1>Der Bau des Atoms</h1>
+        <div class="subtitle">Interaktives Arbeitsblatt - Klasse 8</div>
+    </header>
+
+    <div class="card">
+        <h2>📚 Info: Das Kern-Hülle-Modell</h2>
+        <p>
+            Atome sind die Bausteine aller Stoffe. Nach dem Kern-Hülle-Modell besteht jedes Atom aus zwei Bereichen:
+            dem winzigen, massereichen <strong>Atomkern</strong> und der riesigen, fast leeren <strong>Atomhülle</strong>.
+        </p>
+        <p>
+            Im Kern befinden sich positiv geladene <strong>Protonen</strong> und ungeladene <strong>Neutronen</strong>. 
+            In der Hülle bewegen sich negativ geladene <strong>Elektronen</strong> auf bestimmten Bahnen (Schalen).
+            Da Atome nach außen hin elektrisch neutral sind, muss die Anzahl der Protonen und Elektronen gleich sein.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Aufgabe 1: Lückentext</h2>
+        <p>Wähle die passenden Begriffe aus, um die Sätze zu vervollständigen.</p>
+        <p>
+            Das Atom besteht im Zentrum aus einem
+            <select id="t1-1">
+                <option value="">???</option>
+                <option value="false">Elektron</option>
+                <option value="true">Kern</option>
+                <option value="false">Hülle</option>
+            </select>.
+            Dort befinden sich die positiv geladenen
+            <select id="t1-2">
+                <option value="">???</option>
+                <option value="true">Protonen</option>
+                <option value="false">Neutronen</option>
+                <option value="false">Elektronen</option>
+            </select>
+            und die neutralen Neutronen. Die Atomhülle ist im Vergleich zum Kern riesig, aber fast masselos. Dort kreisen die negativ geladenen
+            <select id="t1-3">
+                <option value="">???</option>
+                <option value="false">Protonen</option>
+                <option value="true">Elektronen</option>
+                <option value="false">Atome</option>
+            </select>.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Aufgabe 2: Ladungen verstehen</h2>
+        <p>Ein Atom hat 6 Protonen im Kern. Wie viele Elektronen muss es in der Hülle haben, damit es elektrisch neutral ist?</p>
+        
+        <div class="quiz-options" id="quiz-container">
+            <button class="quiz-btn" onclick="selectQuiz(this, 'wrong')">A) 3 Elektronen</button>
+            <button class="quiz-btn" onclick="selectQuiz(this, 'correct')">B) 6 Elektronen</button>
+            <button class="quiz-btn" onclick="selectQuiz(this, 'wrong')">C) 12 Elektronen</button>
+        </div>
+        <input type="hidden" id="quiz-result" value="">
+    </div>
+
+    <div class="card">
+        <h2>Aufgabe 3: Teilchen zählen</h2>
+        <p>Ergänze die fehlenden Zahlen. Nutze die Info: <em>Massenzahl = Protonen + Neutronen</em>.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Protonen</th>
+                    <th>Neutronen</th>
+                    <th>Massenzahl</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Helium</strong></td>
+                    <td>2</td>
+                    <td><input type="number" id="t3-he-n" placeholder="?"></td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td><strong>Kohlenstoff</strong></td>
+                    <td>6</td>
+                    <td>6</td>
+                    <td><input type="number" id="t3-c-m" placeholder="?"></td>
+                </tr>
+                <tr>
+                    <td><strong>Lithium</strong></td>
+                    <td><input type="number" id="t3-li-p" placeholder="?"></td>
+                    <td>4</td>
+                    <td>7</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="controls">
+        <div id="result-area">Ergebnis: <span id="score">0</span>/3 richtig</div>
+        <button class="primary-btn" onclick="checkAll()">Überprüfen</button>
+    </div>
+
+</div>
+
+<script>
+    // Logic for Task 2 Selection
+    function selectQuiz(btn, value) {
+        // Remove selected class from all buttons in this container
+        const buttons = document.querySelectorAll('#quiz-container .quiz-btn');
+        buttons.forEach(b => {
+            b.classList.remove('selected');
+            b.classList.remove('correct');
+            b.classList.remove('incorrect');
+        });
+        
+        // Select clicked button
+        btn.classList.add('selected');
+        // Store value
+        document.getElementById('quiz-result').value = value;
+    }
+
+    function checkAll() {
+        let correctCount = 0;
+        let totalTasks = 3; // Counting groups of tasks
+
+        // --- CHECK TASK 1 (Cloze) ---
+        const t1_1 = document.getElementById('t1-1');
+        const t1_2 = document.getElementById('t1-2');
+        const t1_3 = document.getElementById('t1-3');
+        
+        let t1_correct = true;
+        
+        [t1_1, t1_2, t1_3].forEach(el => {
+            if(el.value === "true") {
+                el.classList.add('correct');
+                el.classList.remove('incorrect');
+            } else {
+                el.classList.add('incorrect');
+                el.classList.remove('correct');
+                t1_correct = false;
+            }
+        });
+        if(t1_correct) correctCount++;
+
+
+        // --- CHECK TASK 2 (Quiz) ---
+        const quizVal = document.getElementById('quiz-result').value;
+        const quizBtns = document.querySelectorAll('#quiz-container .quiz-btn');
+        const selectedBtn = document.querySelector('#quiz-container .quiz-btn.selected');
+        
+        let t2_correct = false;
+
+        if(selectedBtn) {
+            if(quizVal === 'correct') {
+                selectedBtn.classList.add('correct');
+                t2_correct = true;
+            } else {
+                selectedBtn.classList.add('incorrect');
+            }
+        }
+        if(t2_correct) correctCount++;
+
+
+        // --- CHECK TASK 3 (Inputs) ---
+        // Helium Neutronen: 4 - 2 = 2
+        const he_n = document.getElementById('t3-he-n');
+        // Kohlenstoff Masse: 6 + 6 = 12
+        const c_m = document.getElementById('t3-c-m');
+        // Lithium Protonen: 7 - 4 = 3
+        const li_p = document.getElementById('t3-li-p');
+
+        let t3_correct = true;
+
+        // Helper to check input
+        function validateInput(el, expected) {
+            if(parseInt(el.value) === expected) {
+                el.classList.add('correct');
+                el.classList.remove('incorrect');
+                return true;
+            } else {
+                el.classList.add('incorrect');
+                el.classList.remove('correct');
+                return false;
+            }
+        }
+
+        if(!validateInput(he_n, 2)) t3_correct = false;
+        if(!validateInput(c_m, 12)) t3_correct = false;
+        if(!validateInput(li_p, 3)) t3_correct = false;
+
+        if(t3_correct) correctCount++;
+
+        // --- OUTPUT ---
+        const resultArea = document.getElementById('result-area');
+        const scoreSpan = document.getElementById('score');
+        
+        resultArea.style.display = 'block';
+        scoreSpan.innerText = correctCount;
+
+        if(correctCount === totalTasks) {
+            resultArea.innerHTML = "🎉 Super! Alles richtig!";
+            resultArea.className = "success-text";
+        } else {
+            resultArea.innerHTML = `Du hast ${correctCount} von ${totalTasks} Aufgaben vollständig gelöst.`;
+            resultArea.className = "";
+        }
+    }
+</script>
+
+</body>
+</html>
